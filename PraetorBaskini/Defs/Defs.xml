@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Görseller açılışta oyunun kendi mekiğinden kopyalanır; PB/Shuttle yalnızca yedektir. -->
+  <ThingDef Name="PB_ShipBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData><texPath>PB/Shuttle</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(5,3)</drawSize></graphicData>
+    <size>(5,3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <passability>Impassable</passability>
+    <building><deconstructible>false</deconstructible><claimable>false</claimable></building>
+  </ThingDef>
+
+  <ThingDef ParentName="PB_ShipBase">
+    <defName>PB_Shuttle</defName>
+    <label>imparatorluk baskın mekiği</label>
+    <description>İçine kolonistlerini ve eşyalarını yükle, sonra gönder.</description>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <inspectorTabs><li>ITab_ContentsTransporter</li></inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Transporter"><massCapacity>3000</massCapacity></li>
+      <li><compClass>PraetorBaskini.CompBaskinShuttle</compClass></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PB_ShipBase">
+    <defName>PB_TroopShip</defName>
+    <label>imparatorluk asker mekiği</label>
+  </ThingDef>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>PB_ShuttleIncoming</defName>
+    <label>inen mekik</label>
+    <size>(5,3)</size>
+    <graphicData><texPath>PB/Shuttle</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(5,3)</drawSize></graphicData>
+    <skyfaller><movementType>Decelerate</movementType><speed>0.4</speed><ticksToImpactRange>200~200</ticksToImpactRange></skyfaller>
+  </ThingDef>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>PB_ShuttleLeaving</defName>
+    <label>kalkan mekik</label>
+    <size>(5,3)</size>
+    <graphicData><texPath>PB/Shuttle</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(5,3)</drawSize></graphicData>
+    <skyfaller><reversed>true</reversed><movementType>Accelerate</movementType><speed>0.4</speed></skyfaller>
+  </ThingDef>
+
+  <QuestScriptDef>
+    <defName>PB_Bedel</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <autoAccept>true</autoAccept>
+    <root Class="PraetorBaskini.QuestNode_Bedel" />
+    <questNameRules><rulesStrings><li>questName->İmparatorluk'un Bedeli</li></rulesStrings></questNameRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->İmparatorluk baskının bütün sorumluluğunu sana yıktı. Yaklaşık bir gün içinde intikamcılar kolonine saldıracak.\n\nOnları püskürt. Bu görev reddedilemez ve hiçbir ödülü yoktur.</li></rulesStrings></questDescriptionRules>
+  </QuestScriptDef>
+</Defs>
