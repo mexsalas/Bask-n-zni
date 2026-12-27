@@ -1,0 +1,30 @@
+name: Derle
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Zip'i ac
+        run: |
+          if [ -f PraetorBaskini.zip ]; then
+            unzip -o PraetorBaskini.zip
+            rm PraetorBaskini.zip
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git add -A
+            git commit -m "Mod dosyalari acildi"
+            git push
+          fi
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build PraetorBaskini/Source/PraetorBaskini.csproj -c Release
+      - uses: actions/upload-artifact@v6
+        with:
+          name: PraetorBaskini
+          path: |
+            PraetorBaskini
+            !PraetorBaskini/Source
